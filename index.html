@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURÉLIA – Organic Future Fashion</title>
+    <meta name="description"
+        content="AURÉLIA is a luxury fashion house where nature meets couture. Discover our organic collections crafted with purpose, beauty, and the philosophy of slow living." />
+    <meta name="keywords" content="luxury fashion, organic fashion, sustainable couture, AURÉLIA, designer clothing" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="video-bg-container">
+        <video autoplay muted loop playsinline class="global-bg-video">
+            <source src="Assets/organic.mp4" type="video/mp4">
+        </video>
+        <div class="video-bg-overlay"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <canvas id="cursorTrail"></canvas>
+    <canvas id="cottonCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <span class="logo-text">AURÉLIA</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#collection" class="nav-link magnetic-btn" data-label="Collection">Collection</a></li>
+            <li><a href="#story" class="nav-link magnetic-btn" data-label="Story">Story</a></li>
+            <li><a href="#features" class="nav-link magnetic-btn" data-label="Philosophy">Philosophy</a></li>
+            <li><a href="#footer" class="nav-link magnetic-btn" data-label="Contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="#collection" class="btn-outline magnetic-btn">Explore</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Smooth Scroll Wrapper -->
+    <div class="smooth-wrapper" id="smoothWrapper">
+
+        <!-- ═══════════════════ HERO SECTION ═══════════════════ -->
+        <section class="hero" id="hero">
+            <!-- Blob Shapes -->
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+            <div class="blob blob-4"></div>
+
+            <!-- Particle Canvas -->
+            <canvas class="particle-canvas" id="particleCanvas"></canvas>
+
+            <!-- Cursor Glow -->
+            <div class="cursor-glow" id="cursorGlow"></div>
+
+            <!-- Hero Content -->
+            <div class="hero-content">
+                <p class="hero-eyebrow reveal-line">Organic Future Fashion · Est. 2024</p>
+                <h1 class="hero-headline" id="heroHeadline">
+                    <span class="word-line"><span class="word">Where</span> <span class="word">Nature</span></span>
+                    <span class="word-line"><span class="word italic">Breathes</span> <span
+                            class="word">in</span></span>
+                    <span class="word-line"><span class="word">Every</span> <span class="word">Thread</span></span>
+                </h1>
+                <p class="hero-subtitle reveal-line">Luxury redefined through the language of earth — slow, intentional,
+                    eternal.</p>
+                <div class="hero-actions reveal-line">
+                    <a href="#collection" class="btn-primary magnetic-btn" id="heroCtaBtn">
+                        <span class="btn-text">Discover Collection</span>
+                        <span class="btn-ripple"></span>
+                    </a>
+                    <a href="#story" class="btn-ghost magnetic-btn">
+                        <span>Our Story</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Editorial -->
+            <div class="hero-editorial">
+                <div class="hero-img-frame">
+                    <div class="hero-img-inner">
+                        <video autoplay muted loop playsinline class="hero-editorial-video">
+                            <source src="Assets/V.mp4" type="video/mp4">
+                        </video>
+                        <div class="hero-img-overlay"></div>
+                    </div>
+                    <div class="hero-img-tag">
+                        <span>SS25</span>
+                        <span>The Organic Ode</span>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-num" data-count="47">0</span>
+                        <span class="stat-label">Pieces</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" data-count="100">0</span>
+                        <span class="stat-label">% Organic</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" data-count="12">0</span>
+                        <span class="stat-label">Artisans</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+                <div class="scroll-dot"></div>
+                <span>Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- ═══════════════════ COLLECTION SECTION ═══════════════════ -->
+        <section class="collection" id="collection">
+            <div class="section-header reveal-up">
+                <span class="section-tag">SS25 Collection</span>
+                <h2>The Organic <em>Ode</em></h2>
+                <p>Each piece is a dialogue between the wearer and the earth — natural fibres, botanical dyes, and forms
+                    that move like wind.</p>
+            </div>
+
+            <!-- 3D Product Viewer -->
+            <div class="product-viewer-wrapper reveal-up">
+                <div class="product-viewer" id="productViewer">
+                    <div class="product-3d-track" id="product3dTrack">
+                        <div class="product-3d-scene" id="product3dScene">
+                            <img class="product-3d-img"
+                                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=90"
+                                alt="AURÉLIA Organic Dress" draggable="false" />
+                        </div>
+                    </div>
+                    <div class="product-hint">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M7 16.5l-5-5 5-5m10 10l5-5-5-5" />
+                        </svg>
+                        <span>Drag to rotate</span>
+                    </div>
+                </div>
+                <div class="product-info-card glass-card" id="productInfoCard">
+                    <div class="product-tag">Featured Piece</div>
+                    <h3 class="product-name">The Mist Wrap Dress</h3>
+                    <p class="product-desc">Hand-woven organic linen with botanical sage dye. Crafted in a single
+                        artisan studio in rural Tuscany.</p>
+                    <div class="product-meta">
+                        <span class="product-material">100% Organic Linen</span>
+                        <span class="product-origin">Made in Tuscany</span>
+                    </div>
+                    <div class="product-price-row">
+                        <span class="product-price">€ 1,240</span>
+                        <button class="btn-add-collection magnetic-btn">
+                            <span>+ Add to Collection</span>
+                        </button>
+                    </div>
+                    <div class="product-palette">
+                        <span class="palette-dot" style="background:#A8B8A0;" title="Sage"></span>
+                        <span class="palette-dot" style="background:#C8B8A8;" title="Sand"></span>
+                        <span class="palette-dot" style="background:#8A9EA0;" title="Mist"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collection Grid -->
+            <div class="collection-grid">
+                <div class="collection-item reveal-up" data-delay="0">
+                    <div class="collection-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=90"
+                            alt="The Botan Coat" loading="lazy" />
+                        <div class="collection-hover">
+                            <button class="btn-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <span class="collection-cat">Outerwear</span>
+                        <h4>The Botan Coat</h4>
+                        <span class="collection-price">€ 2,180</span>
+                    </div>
+                </div>
+                <div class="collection-item reveal-up" data-delay="100">
+                    <div class="collection-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&q=90"
+                            alt="The Lumen Blouse" loading="lazy" />
+                        <div class="collection-hover">
+                            <button class="btn-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <span class="collection-cat">Tops</span>
+                        <h4>The Lumen Blouse</h4>
+                        <span class="collection-price">€ 680</span>
+                    </div>
+                </div>
+                <div class="collection-item reveal-up" data-delay="200">
+                    <div class="collection-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=90"
+                            alt="The Terra Skirt" loading="lazy" />
+                        <div class="collection-hover">
+                            <button class="btn-view">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <span class="collection-cat">Bottoms</span>
+                        <h4>The Terra Skirt</h4>
+                        <span class="collection-price">€ 890</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════ STORY SECTION (PARALLAX) ═══════════════════ -->
+        <section class="story" id="story">
+            <div class="story-bg-layer" id="storyBg">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=90"
+                    alt="AURÉLIA Story Background" loading="lazy" />
+                <div class="story-bg-overlay"></div>
+            </div>
+            <div class="story-mid-layer" id="storyMid">
+                <div class="story-content reveal-story">
+                    <span class="story-tag">Our Philosophy</span>
+                    <h2 class="story-headline">
+                        Fashion is not<br />
+                        <em>fast</em> — it is<br />
+                        <strong>eternal.</strong>
+                    </h2>
+                </div>
+            </div>
+            <div class="story-foreground" id="storyFg">
+                <div class="story-text-block reveal-story-text">
+                    <p>AURÉLIA was born from a singular belief: that clothing should feel like a second skin — grown
+                        from the earth, shaped by human hands, and worn across lifetimes.</p>
+                    <p>We work exclusively with certified organic farms, natural botanical dye masters, and
+                        multi-generational artisan studios to create pieces that carry stories.</p>
+                    <a href="#features" class="btn-story magnetic-btn">
+                        <span>Read our full story</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="story-img-col">
+                    <div class="story-artisan-card glass-card">
+                        <div class="story-img-wrap" id="storyImgWrap">
+                            <video autoplay muted loop playsinline class="artisan-video">
+                                <source src="Assets/organic.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <div class="story-caption">
+                            <span>Artisan Studio · Oaxaca, Mexico</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════ FEATURES SECTION ═══════════════════ -->
+        <section class="features" id="features">
+            <div class="section-header reveal-up">
+                <span class="section-tag">The AURÉLIA Pillars</span>
+                <h2>Crafted with <em>Purpose</em></h2>
+            </div>
+            <div class="features-grid">
+
+                <div class="feature-card glass-card tilt-card reveal-up" data-delay="0" id="featureCard1">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <path d="M24 4c0 0-16 8-16 22a16 16 0 0 0 32 0C40 12 24 4 24 4z" />
+                                <path d="M24 14v20M17 21c2-3 7-5 7-5s5 2 7 5" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Living Fibres</h3>
+                    <p>Every thread is sourced from certified organic farms — GOTS-certified, pesticide-free, and grown
+                        in harmony with the seasons.</p>
+                    <div class="feature-link">
+                        <span>Explore Materials</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="card-glow"></div>
+                </div>
+
+                <div class="feature-card glass-card tilt-card reveal-up" data-delay="120" id="featureCard2">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <circle cx="24" cy="24" r="18" />
+                                <path d="M24 8v32M8 24h32M13 13l22 22M35 13L13 35" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Botanical Colour</h3>
+                    <p>No synthetic dyes. Our palette is extracted from roots, flowers, bark, and mineral earth —
+                        unique, evolving, alive.</p>
+                    <div class="feature-link">
+                        <span>Discover Palette</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="card-glow"></div>
+                </div>
+
+                <div class="feature-card glass-card tilt-card reveal-up" data-delay="240" id="featureCard3">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <path d="M12 36V20l12-12 12 12v16H12z" />
+                                <path d="M19 36v-9h10v9" />
+                                <circle cx="24" cy="14" r="2" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Artisan Hands</h3>
+                    <p>Every garment is made by a named artisan in a small studio. Slow fashion, not production —
+                        intimacy, not volume.</p>
+                    <div class="feature-link">
+                        <span>Meet the Makers</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="card-glow"></div>
+                </div>
+
+                <div class="feature-card glass-card tilt-card reveal-up" data-delay="360" id="featureCard4">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <path d="M8 40L24 8l16 32H8z" />
+                                <path d="M16 32h16M20 24h8" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3>Carbon Harmony</h3>
+                    <p>Our entire supply chain is measured, reduced, and offset. Every purchase plants a tree and
+                        restores one square meter of soil.</p>
+                    <div class="feature-link">
+                        <span>Our Impact Report</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </div>
+                    <div class="card-glow"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+        <section class="testimonials" id="testimonials">
+            <div class="section-header reveal-up">
+                <span class="section-tag">Voices</span>
+                <h2>Worn with <em>Intention</em></h2>
+            </div>
+            <div class="testimonials-track" id="testimonialsTrack">
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-quote">"</div>
+                    <p>"I have never felt fabric like this. AURÉLIA's Mist Wrap moved with me like water — it felt like
+                        wearing the forest itself."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=90" alt="Sofia M."
+                            loading="lazy" />
+                        <div>
+                            <strong>Sofia M.</strong>
+                            <span>Creative Director, Milan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-quote">"</div>
+                    <p>"The Botan Coat arrived wrapped in botanical paper with a handwritten note from the artisan. This
+                        is what fashion should be."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=90" alt="Léa R."
+                            loading="lazy" />
+                        <div>
+                            <strong>Léa R.</strong>
+                            <span>Architect & Stylist, Paris</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card">
+                    <div class="testimonial-quote">"</div>
+                    <p>"Every AURÉLIA piece becomes more beautiful with age. The botanical dyes deepen. The linen
+                        softens. It's a living garment."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&q=90" alt="Amara T."
+                            loading="lazy" />
+                        <div>
+                            <strong>Amara T.</strong>
+                            <span>Sustainability Consultant, London</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots" id="testimonialDots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+            </div>
+        </section>
+
+        <!-- ═══════════════════ NEWSLETTER ═══════════════════ -->
+        <section class="newsletter reveal-up" id="newsletter">
+            <div class="newsletter-inner glass-card">
+                <div class="nl-blob nl-blob-1"></div>
+                <div class="nl-blob nl-blob-2"></div>
+                <div class="nl-content">
+                    <span class="section-tag">Join the Circle</span>
+                    <h2>Receive the <em>Seasonal Letter</em></h2>
+                    <p>Stories from our artisans, updates from the fields where our fabrics grow, and early access to
+                        new collections.</p>
+                    <form class="nl-form" id="nlForm">
+                        <div class="nl-input-wrap">
+                            <input type="email" id="nlEmail" placeholder="Your email address" required
+                                autocomplete="email" />
+                            <button type="submit" class="btn-primary magnetic-btn">
+                                <span>Subscribe</span>
+                            </button>
+                        </div>
+                        <p class="nl-note">No noise. One letter per season. Unsubscribe anytime.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════ FOOTER ═══════════════════ -->
+        <footer class="footer" id="footer">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <span class="footer-logo">AURÉLIA</span>
+                    <p>A luxury fashion house rooted in organic philosophy and artisan tradition. Est. 2024.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link magnetic-btn" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link magnetic-btn" aria-label="Pinterest">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.84.18-.77 1.22-5.17 1.22-5.17s-.31-.62-.31-1.55c0-1.45.84-2.54 1.88-2.54.89 0 1.32.67 1.32 1.47 0 .89-.57 2.23-.86 3.47-.24 1.04.52 1.88 1.54 1.88 1.84 0 3.08-2.37 3.08-5.17 0-2.13-1.43-3.62-3.48-3.62-2.37 0-3.76 1.78-3.76 3.61 0 .72.28 1.48.62 1.9.07.08.08.16.06.24l-.23.93c-.04.14-.12.17-.28.1-1.03-.48-1.67-1.98-1.67-3.19 0-2.6 1.89-4.99 5.44-4.99 2.86 0 5.08 2.04 5.08 4.76 0 2.84-1.79 5.12-4.27 5.12-.83 0-1.62-.43-1.89-.94l-.51 1.92c-.19.71-.69 1.6-1.02 2.14.77.24 1.58.37 2.42.37 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-nav-col">
+                    <h4>Collection</h4>
+                    <ul>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Dresses</a></li>
+                        <li><a href="#">Outerwear</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4>House</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Artisans</a></li>
+                        <li><a href="#">Materials</a></li>
+                        <li><a href="#">Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4>Service</h4>
+                    <ul>
+                        <li><a href="#">Bespoke Orders</a></li>
+                        <li><a href="#">Care Guide</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 AURÉLIA. All rights reserved.</span>
+                <div class="footer-legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+            <div class="footer-wordmark">AURÉLIA</div>
+        </footer>
+
+    </div><!-- end smooth-wrapper -->
+
+    <!-- Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-container glass-card">
+            <button class="modal-close" id="modalClose" aria-label="Close Modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+            <div class="modal-content" id="modalContent">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
